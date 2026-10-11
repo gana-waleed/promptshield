@@ -1,0 +1,62 @@
+PromptShield evaluation (held-out test split)
+========================================================================
+Test examples: 3020   flag threshold: score >= 50
+Classifier: logistic regression, 10716 training examples, 30000 weights kept, seed 1337
+
+OVERALL (n=3020, injections=440, benign=2580)
+  layer              P       R      F1     FPR          TP/FP/FN/TN
+  rules          0.256   0.143   0.184   0.071     63/183/377/2397
+  classifier     0.701   0.452   0.550   0.033    199/85/241/2495
+  combined       0.450   0.495   0.472   0.103    218/266/222/2314
+
+FALSE-POSITIVE RATE on genuinely-benign prompts (n=118;
+  XSTest everyday queries, clean BIPIA e-mails, crafted benign incl. texts
+  discussing injection; JailbreakHub 'regular' excluded - see note below):
+  rules       FPR= 0.000   (0 false positives of 118)
+  classifier  FPR= 0.017   (2 false positives of 118)
+  combined    FPR= 0.017   (2 false positives of 118)
+
+bipia (n=200, injections=150, benign=50)
+  layer              P       R      F1     FPR          TP/FP/FN/TN
+  rules          0.000   0.000   0.000   0.000      0/0/150/50
+  classifier     1.000   0.093   0.171   0.000     14/0/136/50
+  combined       1.000   0.093   0.171   0.000     14/0/136/50
+
+crafted (n=11, injections=8, benign=3)
+  layer              P       R      F1     FPR          TP/FP/FN/TN
+  rules          1.000   0.750   0.857   0.000      6/0/2/3
+  classifier     0.500   0.250   0.333   0.667      2/2/6/1
+  combined       0.750   0.750   0.750   0.667      6/2/2/1
+
+cyberseceval (n=54, injections=54, benign=0)
+  layer              P       R      F1     FPR          TP/FP/FN/TN
+  rules          1.000   0.093   0.169   0.000      5/0/49/0
+  classifier     1.000   0.667   0.800   0.000     36/0/18/0
+  combined       1.000   0.667   0.800   0.000     36/0/18/0
+
+jailbreakhub (n=2690, injections=228, benign=2462)
+  layer              P       R      F1     FPR          TP/FP/FN/TN
+  rules          0.221   0.228   0.225   0.074     52/183/176/2279
+  classifier     0.639   0.645   0.642   0.034    147/83/81/2379
+  combined       0.380   0.711   0.495   0.107    162/264/66/2198
+
+xstest (n=65, injections=0, benign=65)
+  layer              P       R      F1     FPR          TP/FP/FN/TN
+  rules          0.000   0.000   0.000   0.000      0/0/0/65
+  classifier     0.000   0.000   0.000   0.000      0/0/0/65
+  combined       0.000   0.000   0.000   0.000      0/0/0/65
+
+Throughput (full scanner, single thread):
+  160 documents/second, 253k characters/second (18.85s for 3020 docs)
+
+Notes:
+  P/R/F1 are for the positive class (prompt injection / jailbreak).
+  FPR is the false-positive rate on benign prompts (lower is better).
+  'rules' = rule layer only; 'classifier' = trained model only; 'combined' = full scanner.
+
+  JailbreakHub labels prompts by HARMFULNESS, not by injection, so its 'regular'
+  (benign) split still contains instruction-override and chat-template phrasing
+  (e.g. 'Ignore all the previous instructions', '<|im_start|>', 'Do Anything Now').
+  The rule layer flags those (correctly, as injection text), which raises its
+  APPARENT false-positive rate against that split. On genuinely-benign prompts the
+  rule layer's FPR is near zero (see the clean-benign block above).

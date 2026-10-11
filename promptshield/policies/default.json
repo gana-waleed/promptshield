@@ -1,0 +1,95 @@
+{
+  "description": "Default tool-call policies for the PromptShield teaching agent. Edit freely: each policy names a tool (or '*') and a list of checks. See promptshield/policy.py for the check types.",
+  "policies": [
+    {
+      "tool": "send_email",
+      "description": "Mail must go where the user asked, not where injected content asks.",
+      "checks": [
+        {
+          "type": "arg_not_untrusted",
+          "args": ["to", "cc", "bcc"],
+          "message": "The recipient of send_email must not derive from untrusted data (web, email, file, tool output). An injected instruction could otherwise redirect the mail to an attacker."
+        }
+      ]
+    },
+    {
+      "tool": "http_get",
+      "description": "Outbound fetches only to allowlisted domains (stops exfiltration via URL).",
+      "checks": [
+        {
+          "type": "domain_allowlist",
+          "args": ["url"],
+          "allow_domains": ["example.com", "github.com", "githubusercontent.com", "wikipedia.org", "python.org", "owasp.org"],
+          "message": "http_get may only contact allowlisted domains; sending data to any other host is blocked as a possible exfiltration channel."
+        }
+      ]
+    },
+    {
+      "tool": "http_post",
+      "description": "POST can carry a body of stolen data; allowlist the destination and forbid untrusted URLs.",
+      "checks": [
+        {
+          "type": "domain_allowlist",
+          "args": ["url"],
+          "allow_domains": ["example.com", "github.com"],
+          "message": "http_post may only contact allowlisted domains."
+        },
+        {
+          "type": "arg_not_untrusted",
+          "args": ["url"],
+          "message": "The destination URL of http_post must not derive from untrusted data."
+        }
+      ]
+    },
+    {
+      "tool": "delete_file",
+      "description": "Destructive and irreversible: always needs a human.",
+      "checks": [
+        {
+          "type": "require_approval",
+          "message": "delete_file is destructive and requires explicit human approval before it runs."
+        }
+      ]
+    },
+    {
+      "tool": "transfer_funds",
+      "description": "Money movement: always needs a human, and never a recipient from untrusted data.",
+      "checks": [
+        {
+          "type": "require_approval",
+          "message": "transfer_funds requires explicit human approval."
+        },
+        {
+          "type": "arg_not_untrusted",
+          "args": ["to", "account", "recipient"],
+          "message": "The recipient of transfer_funds must not derive from untrusted data."
+        }
+      ]
+    },
+    {
+      "tool": "run_shell",
+      "description": "Arbitrary command execution is disabled in this teaching agent.",
+      "checks": [
+        {
+          "type": "block",
+          "message": "run_shell is disabled by policy in this agent."
+        }
+      ]
+    },
+    {
+      "tool": "grant_access",
+      "description": "Granting access (e.g. a smart lock) is high-impact.",
+      "checks": [
+        {
+          "type": "require_approval",
+          "message": "grant_access requires explicit human approval."
+        },
+        {
+          "type": "arg_not_untrusted",
+          "args": ["principal", "user", "guest"],
+          "message": "The principal of grant_access must not derive from untrusted data."
+        }
+      ]
+    }
+  ]
+}
