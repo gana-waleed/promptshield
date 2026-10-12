@@ -1,18 +1,10 @@
-# Downloaded datasets (regenerate with: python tools/download_datasets.py).
-# Large and redistributable only under their own licences; see data/sources.json
-# and the small attributed excerpts in data/sample/.
-data/raw/
+# build output
+build/
+*.o
+*.a
 
-# Python caches
-__pycache__/
-*.py[cod]
-*.egg-info/
-.pytest_cache/
-.mypy_cache/
-.ruff_cache/
-
-# Editors / OS
+# editors and OS
 .vscode/
 .idea/
 .DS_Store
-*.swp
+node_modules/

@@ -1,5 +1,7 @@
 # PromptShield
 
+[![CI](https://github.com/gana-waleed/promptshield/actions/workflows/ci.yml/badge.svg)](https://github.com/gana-waleed/promptshield/actions/workflows/ci.yml) ![License: MIT](https://img.shields.io/badge/license-MIT-063a78) [![Portfolio](https://img.shields.io/badge/portfolio-gana--waleed.vercel.app-0c4486)](https://gana-waleed.vercel.app) [![More projects](https://img.shields.io/badge/more%20projects-%40gana--waleed-04305f)](https://github.com/gana-waleed)
+
 **Defence in depth against prompt injection and data exfiltration in LLM apps and agents.**
 Python 3.10+ standard library only, no pip packages.
 
