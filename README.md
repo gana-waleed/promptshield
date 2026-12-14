@@ -15,7 +15,7 @@ matter how the attack is phrased.
 > Part of my portfolio, *cybersecurity + embedded systems: securing systems from
 > the transistor to the browser*. This is the **AI-security layer** — the newest
 > problem in the field.
-> Gana Waleed, Computer Engineering, Egyptian Chinese University (class of 2027).
+> Gana Waleed, Software Engineering, Egyptian Chinese University (class of 2027).
 
 > Status: a working, tested teaching implementation. It is a defence-in-depth
 > *toolkit and demo*, not a production guardrail. The detection layers are
